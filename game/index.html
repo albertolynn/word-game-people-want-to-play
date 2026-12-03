@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrinkword — the word that eats itself</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app" aria-label="Shrinkword: a word game where the rack shrinks every round">
+  <header class="topbar">
+    <div class="brand">
+      <h1>SHRINKWORD</h1>
+      <p class="tagline">The word that eats itself.</p>
+    </div>
+    <div class="meters">
+      <div class="meter"><span class="label">ROUND</span><strong id="round">1 / 5</strong></div>
+      <div class="meter"><span class="label">SCORE</span><strong id="score">0</strong></div>
+      <div class="meter"><span class="label">BEST</span><strong id="best">0</strong></div>
+    </div>
+  </header>
+
+  <div class="timer" aria-label="Time left this round"><div id="timerFill"></div><span id="timerText">40s</span></div>
+
+  <section id="titlePanel" class="panel">
+    <h2>How to play</h2>
+    <ol class="rules">
+      <li><b>Sacrifice a letter.</b> Each round, click one tile to burn it — it is gone for good.</li>
+      <li><b>Spell a word</b> from the letters that remain (3 letters or more), then press Enter.</li>
+      <li><b>The rack shrinks:</b> 8 → 7 → 6 → 5 → 4 → 3. Survive all 5 rounds to win.</li>
+      <li><b>Score:</b> word length × length, plus the seconds left on the clock. A hint costs 10.</li>
+      <li><b>The catch:</b> you cannot burn a letter that would leave no word at all — the game stops you. If no letter can burn safely, you spell from the full rack that round.</li>
+    </ol>
+    <p class="twist">The twist: every word you spell costs you a letter first. Burn the useless ones, guard your vowels, and keep a word alive as the rack melts away.</p>
+    <p class="controls">Controls — click tiles or type · <b>Enter</b> submit · <b>Backspace</b> undo a letter · <b>Esc</b> pause · <b>R</b> restart (title / game-over screens) · <b>💡 Hint</b> button (−10)</p>
+    <button id="startBtn" class="big">▶ Start playing</button>
+  </section>
+
+  <section id="playPanel" class="panel" hidden>
+    <p id="phaseLine" class="phase">Phase 1 of 2 — Sacrifice one letter</p>
+    <div id="rack" class="rack" role="group" aria-label="Letter rack"></div>
+    <div id="wordRow" class="wordrow">
+      <span class="label">YOUR WORD</span>
+      <div id="wordSlots" class="wordslots" aria-live="polite"></div>
+      <span id="wordLen" class="wordlen"></span>
+    </div>
+    <p id="message" class="message" role="status" aria-live="polite">Click a tile to sacrifice it.</p>
+    <div class="actions">
+      <button id="hintBtn">💡 Hint (−10)</button>
+      <button id="clearBtn">Clear</button>
+      <button id="submitBtn" class="primary" disabled>Submit word ⏎</button>
+      <button id="restartBtn">↻ Restart</button>
+    </div>
+    <p id="lastScore" class="lastscore"></p>
+  </section>
+
+  <section id="endPanel" class="panel" hidden>
+    <h2 id="endTitle">You win!</h2>
+    <p id="endText"></p>
+    <p class="finalscore">Final score: <strong id="finalScore">0</strong> · Best: <strong id="finalBest">0</strong></p>
+    <div id="wordLog" class="wordlog"></div>
+    <button id="againBtn" class="big">↻ Play again (R)</button>
+  </section>
+
+  <footer class="foot">Shrinkword — an original word game. No network, no account, just letters.</footer>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
